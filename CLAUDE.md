@@ -33,7 +33,6 @@ lib/fopost/rails/publish_job.rb         PublishJob
 lib/fopost/rails/create_post_job.rb     CreatePostJob
 lib/generators/fopost/install/          rails generate fopost:install
 app/controllers/fopost/rails/webhooks_controller.rb
-app/controllers/fopost/rails/articles_controller.rb   blog website target, verified by Fopost::Webhooks
 config/routes.rb                        the engine's own routes
 ```
 
@@ -70,11 +69,6 @@ sign a request. If the API's scheme ever changes, this gem changes with it; neve
 Events: `post.published`, `post.failed`, `post.partially_failed`, `delivery.published`,
 `delivery.failed`, `delivery.delayed`, `account.health_changed`.
 
-The blog's website target (`article.published`, `article.test`) lands on `/fopost/articles` and is
-verified by the parent's `Fopost::Webhooks.verify` (timestamped `X-FoPost-Signature-256`, 300 s
-tolerance), keyed by `website_secret` with `webhook_secret` as the fallback. Never add a second
-verifier here.
-
 ### Rate-limit retries
 
 `ActiveJob`'s `retry_on` hands its `wait:` proc the attempt count and nothing else, so
@@ -91,7 +85,7 @@ retrying `429`/`5xx` with `Retry-After` honoured, `{"data": …}` success envelo
 
 ## Parent dependency
 
-`fopost` is on RubyGems; the gemspec requires `~> 0.3` and the `Gemfile` and every
+`fopost` is on RubyGems; the gemspec requires `~> 0.4.0` (a parent minor may remove names) and the `Gemfile` and every
 `gemfiles/*.gemfile` resolve it from there. While a parent feature is unreleased, add
 `gem 'fopost', github: 'fopost/fopost-ruby', branch: '<its branch>'` to those files and drop it
 again once the parent release is tagged.

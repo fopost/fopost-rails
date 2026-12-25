@@ -4,6 +4,20 @@ All notable changes to this gem are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the gem follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-25
+
+### Changed
+
+- Requires `fopost` `~> 0.4.0`, whose platform list covers every network the API serves, LinkedIn
+  Pages included.
+
+### Removed
+
+- **Breaking:** `POST /fopost/articles`, `config.on_article_published`, `config.website_secret`
+  (`FOPOST_WEBSITE_SECRET`) and the `fopost.article.published` notification. They received the
+  retired website blog target; the API no longer sends `article.published`. Take both settings out
+  of the initializer when you upgrade.
+
 ## [0.2.0] - 2026-10-18
 
 ### Added

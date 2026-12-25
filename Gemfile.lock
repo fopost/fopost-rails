@@ -1,9 +1,9 @@
 PATH
   remote: .
   specs:
-    fopost-rails (0.2.0)
+    fopost-rails (0.3.0)
       activesupport (>= 7.0, < 9)
-      fopost (~> 0.3)
+      fopost (~> 0.4.0)
       railties (>= 7.0, < 9)
 
 GEM
@@ -94,7 +94,7 @@ GEM
     drb (2.2.3)
     erb (6.0.7)
     erubi (1.13.1)
-    fopost (0.3.0)
+    fopost (0.4.0)
     globalid (1.4.0)
       activesupport (>= 6.1)
     i18n (1.15.2)
